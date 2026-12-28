@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { LayoutDashboard, Search, ShoppingBag } from "lucide-react";
+import { LayoutDashboard, ScanLine, Search, ShoppingBag, User } from "lucide-react";
 import { useState } from "react";
 
 import taletailsLogo from "@/assets/taletails-logo.jpg";
@@ -52,8 +52,15 @@ export function SiteHeader() {
         </nav>
 
 
-        <div className="ml-auto hidden max-w-sm flex-1 md:block">
-          <SearchTrigger onOpen={() => setSearchOpen(true)} />
+        <div className="ml-auto hidden max-w-sm flex-1 items-center gap-1 md:flex">
+          <div className="min-w-0 flex-1">
+            <SearchTrigger onOpen={() => setSearchOpen(true)} />
+          </div>
+          <Button asChild variant="ghost" size="icon" aria-label="สแกนการ์ด" className="min-h-11 w-11 shrink-0">
+            <Link to="/scan">
+              <ScanLine className="h-5 w-5" />
+            </Link>
+          </Button>
         </div>
 
         <div className="ml-auto flex shrink-0 items-center gap-0.5 sm:gap-1 md:ml-0">
@@ -106,17 +113,31 @@ export function SiteHeader() {
             <Link
               to="/profile"
               aria-label="บัญชีของฉัน"
-              className="hidden h-10 w-10 shrink-0 rounded-full ring-offset-2 ring-offset-card transition-shadow duration-150 hover:ring-2 hover:ring-primary/60 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none md:inline-flex"
+              className="ml-0.5 inline-flex h-10 w-10 shrink-0 rounded-full ring-offset-2 ring-offset-card transition-shadow duration-150 hover:ring-2 hover:ring-primary/60 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
             >
               <UserAvatar name={user.name} src={user.avatarUrl} className="h-10 w-10" />
             </Link>
           ) : (
+            <>
+            {/* มือถือ: แท็บบัญชีในเมนูล่างถูกแทนด้วยปุ่มสแกน ทางเข้าสู่ระบบจึงมาอยู่ตรงนี้ */}
+            <Button
+              asChild
+              variant="ghost"
+              size="icon"
+              aria-label="เข้าสู่ระบบ"
+              className="min-h-11 w-11 md:hidden"
+            >
+              <Link to="/auth">
+                <User className="h-5 w-5" />
+              </Link>
+            </Button>
             <Button
               asChild
               className="hidden min-h-10 rounded-full bg-gradient-ember font-semibold text-primary-foreground shadow-glow hover:opacity-90 md:inline-flex"
             >
               <Link to="/auth">เข้าสู่ระบบ</Link>
             </Button>
+            </>
           )}
         </div>
       </div>

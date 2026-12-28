@@ -1,5 +1,5 @@
 import { useNavigate } from "@tanstack/react-router";
-import { Bell, CheckCheck, Gavel, Package, Receipt, Sparkles, TrendingUp } from "lucide-react";
+import { Bell, CheckCheck, Gavel, Package, Receipt, ScanLine, Sparkles, TrendingUp } from "lucide-react";
 import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
@@ -18,6 +18,9 @@ const ICONS: Record<string, typeof Bell> = {
   auction: Sparkles,
   order: Receipt,
   shipping: Package,
+  card_request_new: ScanLine,
+  card_request_found: ScanLine,
+  card_request_unavailable: ScanLine,
 };
 
 function relative(iso: string) {

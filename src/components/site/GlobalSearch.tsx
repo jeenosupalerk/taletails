@@ -18,6 +18,7 @@ import {
   Newspaper,
   Package,
   Receipt,
+  ScanLine,
   Search,
   ShieldCheck,
   ShoppingBag,
@@ -67,6 +68,7 @@ const ICONS: Record<string, LucideIcon> = {
   dashboard: LayoutDashboard,
   users: Users,
   clock: Clock,
+  scan: ScanLine,
 };
 
 const GROUP_META: Record<SearchGroup, { icon: LucideIcon; tone: string }> = {
@@ -80,7 +82,7 @@ const GROUP_META: Record<SearchGroup, { icon: LucideIcon; tone: string }> = {
 /** จำนวนรายการต่อกลุ่มในแท็บ "ทั้งหมด" */
 const PER_GROUP = 3;
 const RECENT_KEY = "tt-recent-searches";
-const QUICK_MENU = ["m-auctions", "m-market", "m-stats", "m-orders", "m-wins", "m-wishlist"];
+const QUICK_MENU = ["m-scan", "m-auctions", "m-market", "m-stats", "m-orders", "m-wins", "m-wishlist"];
 
 const thb = new Intl.NumberFormat("th-TH", {
   style: "currency",
@@ -454,6 +456,17 @@ function SearchBody({ onClose }: { onClose: () => void }) {
               <X className="h-4 w-4" />
             </button>
           )}
+          <button
+            type="button"
+            aria-label="สแกนการ์ด"
+            onClick={() => {
+              onClose();
+              void router.navigate({ to: "/scan" });
+            }}
+            className="-my-2 -mr-2 grid h-11 w-11 shrink-0 place-items-center rounded-full text-primary hover:bg-muted sm:mr-0"
+          >
+            <ScanLine className="h-5 w-5" />
+          </button>
           <kbd className="hidden shrink-0 rounded-lg border border-border bg-tile px-2 py-1 font-sans text-xs font-semibold text-muted-foreground sm:inline-block">
             {isMac ? "⌘ K" : "Ctrl K"}
           </kbd>

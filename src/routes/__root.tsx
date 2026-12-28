@@ -10,6 +10,7 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import { AuctionWinWatcher } from "@/components/site/AuctionWinWatcher";
+import { ScanResume } from "@/components/scan/ScanResume";
 import { PushPermissionPrompt } from "@/components/site/PushPermissionPrompt";
 import { MobileBottomNav } from "@/components/site/MobileBottomNav";
 import { NotificationListener } from "@/components/site/NotificationListener";
@@ -171,6 +172,7 @@ function RootComponent() {
             </div>
             <MobileBottomNav />
             <NotificationListener />
+            <ScanResume />
             <AuctionWinWatcher />
             <PushPermissionPrompt />
             <WelcomePackIntro />
