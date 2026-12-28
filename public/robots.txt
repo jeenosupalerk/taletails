@@ -13,6 +13,7 @@ Disallow: /addresses
 Disallow: /wishlist
 Disallow: /wins
 Disallow: /my-bids
+Disallow: /requests
 Disallow: /shop
 
 Sitemap: https://www.taletails-trade.com/sitemap.xml

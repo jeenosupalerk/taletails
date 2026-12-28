@@ -11,6 +11,7 @@ import {
   MapPin,
   Moon,
   PackageCheck,
+  ScanLine,
   ShieldCheck,
   Store,
   Sun,
@@ -165,6 +166,12 @@ function ProfilePage() {
                 icon={<Truck className="h-5 w-5" />}
                 label="การซื้อของฉัน"
                 hint="ติดตามพัสดุ"
+              />
+              <MenuItem
+                to="/requests"
+                icon={<ScanLine className="h-5 w-5" />}
+                label="คำขอหาการ์ด"
+                hint="การ์ดที่ให้ร้านหาให้"
               />
               <MenuItem to="/wishlist" icon={<Heart className="h-5 w-5" />} label="รายการโปรด" />
               <MenuItem

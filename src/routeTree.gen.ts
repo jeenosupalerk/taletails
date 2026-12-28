@@ -24,6 +24,8 @@ import { Route as PointsRouteImport } from './routes/points'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as PurchasePolicyRouteImport } from './routes/purchase-policy'
+import { Route as RequestsRouteImport } from './routes/requests'
+import { Route as ScanRouteImport } from './routes/scan'
 import { Route as ShopRouteImport } from './routes/shop'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TermsRouteImport } from './routes/terms'
@@ -37,6 +39,7 @@ import { Route as AdminMembersRouteImport } from './routes/admin.members'
 import { Route as AdminNewsRouteImport } from './routes/admin.news'
 import { Route as AdminOrdersRouteImport } from './routes/admin.orders'
 import { Route as AdminPointsRouteImport } from './routes/admin.points'
+import { Route as AdminRequestsRouteImport } from './routes/admin.requests'
 import { Route as AdminReviewsRouteImport } from './routes/admin.reviews'
 import { Route as AuctionIdRouteImport } from './routes/auction.$id'
 import { Route as CardIdRouteImport } from './routes/card.$id'
@@ -129,6 +132,16 @@ const PurchasePolicyRoute = PurchasePolicyRouteImport.update({
   path: '/purchase-policy',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RequestsRoute = RequestsRouteImport.update({
+  id: '/requests',
+  path: '/requests',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ScanRoute = ScanRouteImport.update({
+  id: '/scan',
+  path: '/scan',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ShopRoute = ShopRouteImport.update({
   id: '/shop',
   path: '/shop',
@@ -192,6 +205,11 @@ const AdminOrdersRoute = AdminOrdersRouteImport.update({
 const AdminPointsRoute = AdminPointsRouteImport.update({
   id: '/points',
   path: '/points',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminRequestsRoute = AdminRequestsRouteImport.update({
+  id: '/requests',
+  path: '/requests',
   getParentRoute: () => AdminRoute,
 } as any)
 const AdminReviewsRoute = AdminReviewsRouteImport.update({
@@ -292,6 +310,8 @@ export interface FileRoutesByFullPath {
   '/privacy': typeof PrivacyRoute
   '/profile': typeof ProfileRoute
   '/purchase-policy': typeof PurchasePolicyRoute
+  '/requests': typeof RequestsRoute
+  '/scan': typeof ScanRoute
   '/shop': typeof ShopRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
@@ -304,6 +324,7 @@ export interface FileRoutesByFullPath {
   '/admin/news': typeof AdminNewsRoute
   '/admin/orders': typeof AdminOrdersRoute
   '/admin/points': typeof AdminPointsRoute
+  '/admin/requests': typeof AdminRequestsRoute
   '/admin/reviews': typeof AdminReviewsRoute
   '/auction/$id': typeof AuctionIdRoute
   '/card/$id': typeof CardIdRoute
@@ -336,6 +357,8 @@ export interface FileRoutesByTo {
   '/privacy': typeof PrivacyRoute
   '/profile': typeof ProfileRoute
   '/purchase-policy': typeof PurchasePolicyRoute
+  '/requests': typeof RequestsRoute
+  '/scan': typeof ScanRoute
   '/shop': typeof ShopRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
@@ -348,6 +371,7 @@ export interface FileRoutesByTo {
   '/admin/news': typeof AdminNewsRoute
   '/admin/orders': typeof AdminOrdersRoute
   '/admin/points': typeof AdminPointsRoute
+  '/admin/requests': typeof AdminRequestsRoute
   '/admin/reviews': typeof AdminReviewsRoute
   '/auction/$id': typeof AuctionIdRoute
   '/card/$id': typeof CardIdRoute
@@ -383,6 +407,8 @@ export interface FileRoutesById {
   '/privacy': typeof PrivacyRoute
   '/profile': typeof ProfileRoute
   '/purchase-policy': typeof PurchasePolicyRoute
+  '/requests': typeof RequestsRoute
+  '/scan': typeof ScanRoute
   '/shop': typeof ShopRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
@@ -395,6 +421,7 @@ export interface FileRoutesById {
   '/admin/news': typeof AdminNewsRoute
   '/admin/orders': typeof AdminOrdersRoute
   '/admin/points': typeof AdminPointsRoute
+  '/admin/requests': typeof AdminRequestsRoute
   '/admin/reviews': typeof AdminReviewsRoute
   '/auction/$id': typeof AuctionIdRoute
   '/card/$id': typeof CardIdRoute
@@ -431,6 +458,8 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/profile'
     | '/purchase-policy'
+    | '/requests'
+    | '/scan'
     | '/shop'
     | '/sitemap.xml'
     | '/terms'
@@ -443,6 +472,7 @@ export interface FileRouteTypes {
     | '/admin/news'
     | '/admin/orders'
     | '/admin/points'
+    | '/admin/requests'
     | '/admin/reviews'
     | '/auction/$id'
     | '/card/$id'
@@ -475,6 +505,8 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/profile'
     | '/purchase-policy'
+    | '/requests'
+    | '/scan'
     | '/shop'
     | '/sitemap.xml'
     | '/terms'
@@ -487,6 +519,7 @@ export interface FileRouteTypes {
     | '/admin/news'
     | '/admin/orders'
     | '/admin/points'
+    | '/admin/requests'
     | '/admin/reviews'
     | '/auction/$id'
     | '/card/$id'
@@ -521,6 +554,8 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/profile'
     | '/purchase-policy'
+    | '/requests'
+    | '/scan'
     | '/shop'
     | '/sitemap.xml'
     | '/terms'
@@ -533,6 +568,7 @@ export interface FileRouteTypes {
     | '/admin/news'
     | '/admin/orders'
     | '/admin/points'
+    | '/admin/requests'
     | '/admin/reviews'
     | '/auction/$id'
     | '/card/$id'
@@ -568,6 +604,8 @@ export interface RootRouteChildren {
   PrivacyRoute: typeof PrivacyRoute
   ProfileRoute: typeof ProfileRoute
   PurchasePolicyRoute: typeof PurchasePolicyRoute
+  RequestsRoute: typeof RequestsRoute
+  ScanRoute: typeof ScanRoute
   ShopRoute: typeof ShopRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermsRoute: typeof TermsRoute
@@ -695,6 +733,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PurchasePolicyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/requests': {
+      id: '/requests'
+      path: '/requests'
+      fullPath: '/requests'
+      preLoaderRoute: typeof RequestsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/scan': {
+      id: '/scan'
+      path: '/scan'
+      fullPath: '/scan'
+      preLoaderRoute: typeof ScanRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/shop': {
       id: '/shop'
       path: '/shop'
@@ -784,6 +836,13 @@ declare module '@tanstack/react-router' {
       path: '/points'
       fullPath: '/admin/points'
       preLoaderRoute: typeof AdminPointsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/requests': {
+      id: '/admin/requests'
+      path: '/requests'
+      fullPath: '/admin/requests'
+      preLoaderRoute: typeof AdminRequestsRouteImport
       parentRoute: typeof AdminRoute
     }
     '/admin/reviews': {
@@ -908,6 +967,7 @@ interface AdminRouteChildren {
   AdminNewsRoute: typeof AdminNewsRoute
   AdminOrdersRoute: typeof AdminOrdersRoute
   AdminPointsRoute: typeof AdminPointsRoute
+  AdminRequestsRoute: typeof AdminRequestsRoute
   AdminReviewsRoute: typeof AdminReviewsRoute
   AdminIndexRoute: typeof AdminIndexRoute
 }
@@ -919,6 +979,7 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminNewsRoute: AdminNewsRoute,
   AdminOrdersRoute: AdminOrdersRoute,
   AdminPointsRoute: AdminPointsRoute,
+  AdminRequestsRoute: AdminRequestsRoute,
   AdminReviewsRoute: AdminReviewsRoute,
   AdminIndexRoute: AdminIndexRoute,
 }
@@ -964,6 +1025,8 @@ const rootRouteChildren: RootRouteChildren = {
   PrivacyRoute: PrivacyRoute,
   ProfileRoute: ProfileRoute,
   PurchasePolicyRoute: PurchasePolicyRoute,
+  RequestsRoute: RequestsRoute,
+  ScanRoute: ScanRoute,
   ShopRoute: ShopRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermsRoute: TermsRoute,

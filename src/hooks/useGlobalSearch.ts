@@ -114,6 +114,7 @@ function gradeText(company: string | null, grade: string | null) {
 
 export const MENU_ITEMS: (SearchResult & { adminOnly?: boolean; guestOnly?: boolean })[] = [
   { id: "m-home", group: "menu", title: "หน้าแรก", subtitle: "กลับสู่หน้าหลัก", icon: "home", href: "/", keywords: "home หน้าหลัก" },
+  { id: "m-scan", group: "menu", title: "สแกนการ์ด", subtitle: "ถ่ายรูปดูราคาและของในร้าน", icon: "scan", href: "/scan", keywords: "scan สแกน กล้อง รหัส ถ่ายรูป" },
   { id: "m-auctions", group: "menu", title: "ประมูล", subtitle: "ดูการ์ดที่กำลังประมูลทั้งหมด", icon: "gavel", href: "/auctions", keywords: "auction บิด เคาะราคา" },
   { id: "m-market", group: "menu", title: "ตลาดซื้อขาย", subtitle: "การ์ดราคาคงที่ พร้อมส่ง", icon: "store", href: "/marketplace", keywords: "marketplace shop ซื้อ ร้าน" },
   { id: "m-stats", group: "menu", title: "สถิติ/ตลาด", subtitle: "ราคาและเทรนด์การ์ด", icon: "chart", href: "/market", keywords: "stats price ราคา กราฟ เทรนด์" },
@@ -125,6 +126,7 @@ export const MENU_ITEMS: (SearchResult & { adminOnly?: boolean; guestOnly?: bool
   { id: "m-purchases", group: "menu", title: "สถานะการซื้อสินค้า", subtitle: "การจัดส่งและยืนยันรับสินค้า", icon: "truck", href: "/purchases", keywords: "purchases จัดส่ง พัสดุ tracking" },
   { id: "m-wins", group: "menu", title: "ของที่ประมูลชนะ", subtitle: "ชำระเงินภายใน 24 ชั่วโมง", icon: "trophy", href: "/wins", keywords: "wins ชนะประมูล" },
   { id: "m-wishlist", group: "menu", title: "รายการโปรด", subtitle: "การ์ดที่กดหัวใจไว้", icon: "heart", href: "/wishlist", keywords: "wishlist favorite อยากได้" },
+  { id: "m-requests", group: "menu", title: "คำขอหาการ์ด", subtitle: "การ์ดที่ให้ร้านหาให้", icon: "scan", href: "/requests", keywords: "request คำขอ หาการ์ด ให้ร้านหา" },
   { id: "m-points", group: "menu", title: "แต้ม TT Points", subtitle: "ประวัติแต้มและส่วนลด", icon: "coins", href: "/points", keywords: "points แต้ม คะแนน ส่วนลด" },
   { id: "m-addresses", group: "menu", title: "ที่อยู่สำหรับจัดส่ง", subtitle: "เพิ่มหรือแก้ไขที่อยู่", icon: "map", href: "/addresses", keywords: "address ที่อยู่" },
   { id: "m-profile", group: "menu", title: "บัญชีของฉัน", subtitle: "ข้อมูลส่วนตัวและการตั้งค่า", icon: "user", href: "/profile", keywords: "profile account บัญชี ตั้งค่า แจ้งเตือน" },
@@ -132,6 +134,7 @@ export const MENU_ITEMS: (SearchResult & { adminOnly?: boolean; guestOnly?: bool
   { id: "m-auth", group: "menu", title: "เข้าสู่ระบบ / สมัครสมาชิก", subtitle: "เข้าใช้งานบัญชี Taletails", icon: "login", href: "/auth", keywords: "login register สมัคร", guestOnly: true },
   { id: "m-admin", group: "menu", title: "หลังบ้าน", subtitle: "แดชบอร์ดผู้ดูแล", icon: "dashboard", href: "/admin", keywords: "admin แอดมิน dashboard", adminOnly: true },
   { id: "m-admin-orders", group: "menu", title: "หลังบ้าน · คำสั่งซื้อ", subtitle: "ตรวจสลิปและยืนยันการชำระเงิน", icon: "receipt", href: "/admin/orders", keywords: "admin orders สลิป", adminOnly: true },
+  { id: "m-admin-requests", group: "menu", title: "หลังบ้าน · คำขอหาการ์ด", subtitle: "การ์ดที่ลูกค้าให้ร้านหา", icon: "scan", href: "/admin/requests", keywords: "admin request คำขอ หาการ์ด", adminOnly: true },
   { id: "m-admin-members", group: "menu", title: "หลังบ้าน · สมาชิก", subtitle: "จัดการสมาชิกและสิทธิ์", icon: "users", href: "/admin/members", keywords: "admin members สมาชิก แบน", adminOnly: true },
   { id: "m-admin-news", group: "menu", title: "หลังบ้าน · ข่าวสาร", subtitle: "เขียนและจัดการข่าว", icon: "news", href: "/admin/news", keywords: "admin news ข่าว", adminOnly: true },
 ];

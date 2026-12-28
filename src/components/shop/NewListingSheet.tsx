@@ -50,12 +50,17 @@ const FIELD = "min-h-11 rounded-xl";
 export function NewListingSheet({
   open,
   onOpenChange,
+  prefill,
+  onCreated,
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  /** ค่าเริ่มต้นจากคำขอหาการ์ด — อ่านครั้งเดียวตอนสร้าง เปลี่ยนใบให้ใส่ key ใหม่ */
+  prefill?: Partial<NewCardInput> | undefined;
+  onCreated?: ((cardId: string) => void) | undefined;
 }) {
   const isMobile = useIsMobile();
-  const [form, setForm] = useState<NewCardInput>(EMPTY);
+  const [form, setForm] = useState<NewCardInput>({ ...EMPTY, ...prefill });
   const [step, setStep] = useState(0);
   const [moreOpen, setMoreOpen] = useState(false);
   const [submitting, setSubmitting] = useState<"publish" | "draft" | null>(null);
@@ -147,10 +152,11 @@ export function NewListingSheet({
       { ...form, publish },
       {
         onSettled: () => setSubmitting(null),
-        onSuccess: () => {
+        onSuccess: (cardId) => {
           toast.success(publish ? "ลงการ์ดเรียบร้อย" : "บันทึกร่างแล้ว ยังไม่แสดงในตลาด");
           reset();
           onOpenChange(false);
+          onCreated?.(cardId);
         },
         onError: (e) => toast.error(e instanceof Error ? e.message : "บันทึกไม่สำเร็จ"),
       },
